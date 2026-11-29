@@ -21,3 +21,8 @@ jobs:
         run: python -m unittest scripts/test_registry.py
       - name: registry.json matches the repository
         run: python scripts/registry.py check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: web-publish tests
+        run: node --test skills/web-publish/*.test.mjs
