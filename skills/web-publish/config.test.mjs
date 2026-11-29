@@ -66,14 +66,15 @@ test('allows only one local D1 binding named DB', () => {
 test('checks asset settings, flags, dates and build shape', () => {
   const assets = (extra) => built({ assets: { directory: '../client', ...extra } })
   assert.deepEqual(problems(assets({ run_worker_first: ['/api/*', '!/api/docs/*'] })), [])
-  for (const extra of [
+  for (const [index, extra] of [
     { binding: 'DB' }, { binding: 'a-b' }, { not_found_handling: 'other' }, { html_handling: 'x' }, { run_worker_first: 'yes' }, { run_worker_first: [] },
     { run_worker_first: ['api'] }, { run_worker_first: ['!/a'] }, { run_worker_first: Array.from({ length: 100 }, (_, i) => `/${i}`) }, { extra: 1 },
-  ]) assert.equal(problems(assets(extra)).length, 1, JSON.stringify(extra))
-  for (const extra of [
+  ].entries()) assert.equal(problems(assets(extra)).length, 1, `assets case ${index}`)
+  for (const [index, extra] of [
     { assets: undefined }, { assets: { binding: 'ASSETS' } }, { compatibility_date: undefined }, { compatibility_date: '2026-1-1' }, { compatibility_flags: 'x' },
     { compatibility_flags: ['a b'] }, { no_bundle: false }, { rules: [{ type: 'Text', globs: ['**/*.txt'] }] }, { rules: JSON.parse('['.repeat(5000) + '1' + ']'.repeat(5000)) }, { main: 5 },
-  ]) assert.equal(problems(built(extra)).length, 1, JSON.stringify(extra))
+  // Not labelled with the value: one is too deep for JSON.stringify.
+  ].entries()) assert.equal(problems(built(extra)).length, 1, `build case ${index}`)
 })
 
 test('an assets-only app cannot have Worker settings', () => {
