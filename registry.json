@@ -159,6 +159,28 @@
         "permissions": ["mcp", "network", "hardware"],
         "companion_cli": false
       }
+    },
+    {
+      "name": "tars",
+      "description": "Hand the task at hand off from Claude Code or Claude Desktop to TARS, which finishes it on checks to a merged pull request, and read back what happened as recorded facts. Calls the tars task CLI.",
+      "version": "0.1.0",
+      "author": "devlikebear",
+      "tags": ["tars", "handoff", "focus", "pipeline", "claude-code"],
+      "path": "skills/tars",
+      "user_invocable": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ec5802488bb70dbb84a86d1e29742af90bb4f4b751ab521d4afe1c580bc8726d"
+        }
+      ],
+      "quality": {
+        "score": 75,
+        "last_updated": "2026-12-04",
+        "required_tools": ["tars", "git"],
+        "permissions": ["shell"],
+        "companion_cli": true
+      }
     }
   ],
   "plugins": [

@@ -32,6 +32,18 @@ tars skill install tars-stackchan
 tars pack install github-maintainer-pack
 ```
 
+## Handing work to TARS from Claude Code
+
+The `tars` skill is for Claude Code and Claude Desktop, not for TARS itself:
+it lets a Claude session hand the task at hand to the local TARS server with
+`/tars`, and read the result back later with `/tars status` or `/tars result`.
+It needs the `tars` CLI (0.75 or later) and a running server.
+
+```bash
+mkdir -p ~/.claude/skills/tars
+cp skills/tars/SKILL.md ~/.claude/skills/tars/
+```
+
 ## Skill Format
 
 Each skill lives in `skills/<name>/SKILL.md` with YAML frontmatter:
