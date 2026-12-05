@@ -15,7 +15,13 @@
         "required_tools": [],
         "permissions": ["filesystem"],
         "companion_cli": false
-      }
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0b4f3e26c384072c2ee4fe4636151ae538eff091878627327c49c08a983eedc4"
+        }
+      ]
     },
     {
       "name": "google-workspace",
@@ -31,7 +37,13 @@
         "required_tools": ["gog"],
         "permissions": ["google_calendar", "gmail", "google_drive", "google_tasks"],
         "companion_cli": true
-      }
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e1ae08d3a5a2fa56dd430e222ee3bbbebee2e47b3703a47f9e02125df1a6331c"
+        }
+      ]
     },
     {
       "name": "daily-briefing",
@@ -41,7 +53,20 @@
       "tags": ["briefing", "automation", "daily"],
       "path": "skills/daily-briefing",
       "user_invocable": true,
-      "files": ["briefing.sh", "templates/summary.txt"],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "07ac3867c59c9d90190cbe0b52192f720589eb2b556fce60d638e59182787df1"
+        },
+        {
+          "path": "briefing.sh",
+          "sha256": "3c39038bebe8a4c1fbee1941590a57898af2d9e57d1f9db610d631f611552c9f"
+        },
+        {
+          "path": "templates/summary.txt",
+          "sha256": "405774531d05d13ea372ccabdb117eb2975471349ecf9f369a5eae9282e12107"
+        }
+      ],
       "quality": {
         "score": 78,
         "last_updated": "2026-05-01",
@@ -161,6 +186,85 @@
       }
     },
     {
+      "name": "llm-wiki",
+      "description": "Builds and maintains a markdown wiki by reading raw source material and writing linked, sourced pages directly - a Karpathy-style LLM wiki, checked by a deterministic lint script.",
+      "version": "0.1.0",
+      "author": "devlikebear",
+      "tags": ["wiki", "knowledge-base", "notes", "markdown"],
+      "path": "skills/llm-wiki",
+      "user_invocable": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "3d43c51550275cb8f986f2f0b4cbc1a1e81703c38a9797c6af550bfd153bbd42"
+        },
+        {
+          "path": "wiki.py",
+          "sha256": "35afb4b060d2ef36e4abcacb0fe03fe0a698a4a77de33fe37bf8a634f073cabb"
+        }
+      ],
+      "quality": {
+        "score": 60,
+        "last_updated": "2026-11-14",
+        "required_tools": ["bash"],
+        "permissions": ["filesystem"],
+        "companion_cli": true
+      }
+    },
+    {
+      "name": "aside-browser",
+      "description": "Browse, read and check web pages in the user's own signed-in Aside browser through the aside CLI: pages behind a login, Google/Naver searches, rendered-page checks and multi-step browser tasks.",
+      "version": "0.1.0",
+      "author": "devlikebear",
+      "tags": ["browser", "aside", "research", "e2e"],
+      "path": "skills/aside-browser",
+      "user_invocable": true,
+      "quality": {
+        "score": 75,
+        "last_updated": "2026-11-15",
+        "required_tools": ["bash", "aside"],
+        "permissions": ["browser", "network"],
+        "companion_cli": false
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "068c1b4685ffd8865f0f990d93a89f318eb97de8a8f5accf48488e602a364270"
+        }
+      ]
+    },
+    {
+      "name": "desk-ops",
+      "description": "Look after the computer TARS runs on: disk, memory, processes, launchd/cron jobs, pending updates and security settings through a read-only JSON CLI, with changes only after approval. Pairs with the desk_ops focus template.",
+      "version": "0.1.1",
+      "author": "devlikebear",
+      "tags": ["system", "maintenance", "security", "ops"],
+      "path": "skills/desk-ops",
+      "user_invocable": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8cca59aa17fb4c51f4143b3e2de6c942257d7848b611345b7d65fff638aee007"
+        },
+        {
+          "path": "deskops.py",
+          "sha256": "510eb8c37e76b40683e5903396b0c22ce317e816013d5434083a25c70b6498c8"
+        },
+        {
+          "path": "test_deskops.py",
+          "sha256": "e75856a847e12e48078b85a32707728537ff703702573320a210100dd30214a5"
+        }
+      ],
+      "quality": {
+        "score": 70,
+        "last_updated": "2026-11-18",
+        "tests_passing": true,
+        "required_tools": ["bash", "python3"],
+        "permissions": ["filesystem", "shell"],
+        "companion_cli": true
+      }
+    },
+    {
       "name": "tars",
       "description": "Hand the task at hand off from Claude Code or Claude Desktop to TARS, which finishes it on checks to a merged pull request, and read back what happened as recorded facts. Calls the tars task CLI.",
       "version": "0.1.0",
@@ -191,7 +295,20 @@
       "author": "devlikebear",
       "tags": ["browser", "automation", "chrome", "devtools", "mcp"],
       "path": "plugins/browser-devtools",
-      "files": ["tars.plugin.json", "skills/browser-devtools/SKILL.md", "README.md"],
+      "files": [
+        {
+          "path": "tars.plugin.json",
+          "sha256": "5b265d2c3a5351520b89964fa5c633ed9c2e91d9450166ab045783e881cbb1f0"
+        },
+        {
+          "path": "skills/browser-devtools/SKILL.md",
+          "sha256": "a88a7c91f8fba87af83e9a2bd08d7e05a230383b935fffb234e336bfcf4b5981"
+        },
+        {
+          "path": "README.md",
+          "sha256": "4edbbabc416eec7bf9814221d28fb703f3d4b3321e3c4a574437613c47e7b235"
+        }
+      ],
       "quality": {
         "score": 74,
         "last_updated": "2026-05-01",
@@ -213,20 +330,51 @@
       "files": [
         {
           "path": "tars.mcp.json",
-          "sha256": "6b4035902828d3b35b6a4626fcb02010031206ae384a57715599f142d62cb9fe"
+          "sha256": "fd1c75018b011a5ddb3108bd6a146cd6c7e7a854e685172d8a7905b63a04a1bd"
         },
         {
-          "path": "server.js",
+          "path": "server.cjs",
           "sha256": "e208136490d12620034359714d1ab107c14e2bebab3a7248c760ea789d3a5c01"
         },
         {
           "path": "README.md",
-          "sha256": "921a6a139ef9e72b1edefe82c80860277914ded472b653b5cee287f3b805c49b"
+          "sha256": "0344415440d951852b2e055498cfc2256e6008ff0eee10389bee9e2f195aa38f"
         }
       ],
       "quality": {
         "score": 82,
         "last_updated": "2026-05-01",
+        "tests_passing": true,
+        "required_tools": ["node"],
+        "permissions": ["network", "mcp"],
+        "companion_cli": false
+      }
+    },
+    {
+      "name": "stackchan",
+      "description": "Hosted MCP server that controls a Stack-chan (スタックチャン) desktop robot as a physical ambient output channel: expressions, head motion, speech, LEDs, camera, IR, and motion sequences. Mock-first with an optional HTTP bridge.",
+      "version": "0.1.0",
+      "author": "devlikebear",
+      "tags": ["mcp", "robot", "stackchan", "iot", "ambient"],
+      "path": "mcp-servers/stackchan",
+      "manifest": "tars.mcp.json",
+      "files": [
+        {
+          "path": "tars.mcp.json",
+          "sha256": "5e27a2d2af289cd268e2a49c039ae4ea45aaa82ccc9fe8fba49d4fd4568e1a6c"
+        },
+        {
+          "path": "server.cjs",
+          "sha256": "37edf82f3ab990e74ca06a76fcac5a774b1553b7805c92edf3e337f7a230f3b2"
+        },
+        {
+          "path": "README.md",
+          "sha256": "1518ef1db59e1cff5f79c62bc187f24529f5c36f4a22c077db124a05d0dae50d"
+        }
+      ],
+      "quality": {
+        "score": 80,
+        "last_updated": "2026-05-15",
         "tests_passing": true,
         "required_tools": ["node"],
         "permissions": ["network", "mcp"],
@@ -252,6 +400,50 @@
         "permissions": ["filesystem", "github", "shell", "docker"],
         "companion_cli": true
       }
+    }
+  ],
+  "focus_templates": [
+    {
+      "name": "hotfix",
+      "description": "한두 가지 버그 수정이나 간단한 기능 추가를 빠르게 처리하기 위한 축약형 템플릿",
+      "version": "0.1.0",
+      "author": "devlikebear",
+      "tags": ["focus-template", "development", "hotfix"],
+      "path": "focus-templates/hotfix",
+      "files": [
+        {
+          "path": "template.yaml",
+          "sha256": "2c58afa6c1164124d0dababa3d07574906009b0bd31867adfafa1d0f8f6503e8"
+        }
+      ]
+    },
+    {
+      "name": "pc_maintenance",
+      "description": "디스크 용량, 불필요한 프로세스, 보안 점검을 포함한 PC 점검 및 정리 파이프라인",
+      "version": "0.1.0",
+      "author": "devlikebear",
+      "tags": ["focus-template", "system", "maintenance", "security"],
+      "path": "focus-templates/pc_maintenance",
+      "files": [
+        {
+          "path": "template.yaml",
+          "sha256": "8df9967544b5a695ca23ff0bc95faed83048adbc395288a1630b5fcba8285b94"
+        }
+      ]
+    },
+    {
+      "name": "desk_ops",
+      "description": "Inspect this computer, propose changes, apply only the approved ones and confirm the result - remote desk care from the phone with the desk-ops skill.",
+      "version": "0.1.1",
+      "author": "devlikebear",
+      "tags": ["focus-template", "system", "maintenance", "ops"],
+      "path": "focus-templates/desk_ops",
+      "files": [
+        {
+          "path": "template.yaml",
+          "sha256": "5a72312fe4f31ec4b87c7f591af82af122a738b82a6f011cabb5feed4644015c"
+        }
+      ]
     }
   ]
 }
